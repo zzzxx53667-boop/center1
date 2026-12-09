@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduManage - Educational Management System for schools and learning centers.">
+  <title>EduManage - Educational Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="loginView" class="login-view">
+    <div class="login-shell">
+      <div class="login-panel login-panel-brand">
+        <div class="login-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+              <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/>
+              <path d="M22 10v6"/>
+            </svg>
+          </div>
+          <span class="brand-name">EduManage</span>
+        </div>
+        <div class="login-brand-copy">
+          <p class="eyebrow">Educational Management Platform</p>
+          <h1>Manage your school with clarity and confidence.</h1>
+          <p class="login-brand-lead">
+            A unified workspace for administrators, teachers, and students to track learning, attendance, and academic progress in one place.
+          </p>
+          <ul class="login-feature-list">
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <span>Role-based dashboards for every user</span>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <span>Attendance, homework, and results in one view</span>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-5"/><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <span>Simple, organized, and secure by design</span>
+            </li>
+          </ul>
+        </div>
+        <p class="login-brand-footnote">© 2026 EduManage. Frontend demonstration prototype.</p>
+      </div>
+
+      <div class="login-panel login-panel-form">
+        <div class="login-form-wrap">
+          <div class="login-form-header">
+            <p class="eyebrow">Welcome back</p>
+            <h2>Sign in to your account</h2>
+            <p class="login-form-sub">Enter your credentials to access your dashboard.</p>
+          </div>
+
+          <div id="loginAlert" class="form-alert" role="alert" aria-live="polite"></div>
+
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="field">
+              <label for="loginIdentifier">Username or email</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" id="loginIdentifier" name="loginIdentifier" class="input" placeholder="e.g. superadmin" autocomplete="username" required>
+              </div>
+              <p class="field-error" id="loginIdentifierError"></p>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="loginPassword">Password</label>
+              </div>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+                </span>
+                <input type="password" id="loginPassword" name="loginPassword" class="input" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l18 18"/><path d="M10.58 10.58a2 2 0 1 0 2.83 2.83"/><path d="M9.88 5.09A9.77 9.77 0 0 1 12 4.86c6.5 0 10 7.14 10 7.14a15.82 15.82 0 0 1-3.06 4.33M6.61 6.61A15.42 15.42 0 0 0 2 12s3.5 7.14 10 7.14a9.74 9.74 0 0 0 5.39-1.61"/></svg>
+                </button>
+              </div>
+              <p class="field-error" id="loginPasswordError"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+              <span>Sign in</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </form>
+
+          <div class="demo-credentials">
+            <p class="demo-credentials-title">Demo accounts</p>
+            <div class="demo-credentials-grid">
+              <button type="button" class="demo-cred" data-username="superadmin" data-password="Admin@123">
+                <span class="demo-role">Super Admin</span>
+                <span class="demo-user">superadmin</span>
+              </button>
+              <button type="button" class="demo-cred" data-username="admin" data-password="Admin@123">
+                <span class="demo-role">Administrator</span>
+                <span class="demo-user">admin</span>
+              </button>
+              <button type="button" class="demo-cred" data-username="teacher1" data-password="Teacher@123">
+                <span class="demo-role">Teacher</span>
+                <span class="demo-user">teacher1</span>
+              </button>
+              <button type="button" class="demo-cred" data-username="student1" data-password="Student@123">
+                <span class="demo-role">Student</span>
+                <span class="demo-user">student1</span>
+              </button>
+            </div>
+            <p class="demo-note">Click an account to fill the sign-in form automatically. This is a local demo using browser storage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+            <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/>
+            <path d="M22 10v6"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="brand-name">EduManage</span>
+          <span class="brand-tagline">School Management</span>
+        </div>
+        <button class="sidebar-close-mobile" id="sidebarCloseMobile" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Main navigation">
+        <p class="nav-section-label">Main</p>
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="administrators" data-roles="superadmin">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 7v6c0 5.25 3.85 8.74 9 10 5.15-1.26 9-4.75 9-10V7l-9-5Z"/><path d="m9 12 2 2 4-5"/></svg></span>
+          <span class="nav-label">Administrators</span>
+        </button>
+        <button class="nav-item" data-page="teachers" data-roles="superadmin,admin">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-label">Teachers</span>
+        </button>
+        <button class="nav-item" data-page="students" data-roles="superadmin,admin">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-label">Students</span>
+        </button>
+        <button class="nav-item" data-page="groups" data-roles="superadmin,admin">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a3 3 0 0 0-5.356-1.857"/><path d="M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>
+          <span class="nav-label">Groups</span>
+        </button>
+        <button class="nav-item" data-page="myGroups" data-roles="teacher">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a3 3 0 0 0-5.356-1.857"/><path d="M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg></span>
+          <span class="nav-label">My Groups</span>
+        </button>
+
+        <p class="nav-section-label">Academic</p>
+        <button class="nav-item" data-page="homework">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
+          <span class="nav-label">Homework</span>
+        </button>
+        <button class="nav-item" data-page="attendance">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-5"/></svg></span>
+          <span class="nav-label">Attendance</span>
+        </button>
+        <button class="nav-item" data-page="results">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <span class="nav-label">Results</span>
+        </button>
+
+        <p class="nav-section-label">Account</p>
+        <button class="nav-item" data-page="profile">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="nav-label">My Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar"><span id="sidebarAvatarText">SA</span></div>
+          <div class="sidebar-user-meta">
+            <p class="sidebar-user-name" id="sidebarUserName">User</p>
+            <p class="sidebar-user-role" id="sidebarUserRole">Role</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-logout-sidebar" id="logoutBtnSidebar" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <p class="page-breadcrumb" id="pageBreadcrumb">Workspace</p>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" id="globalSearchInput" class="topbar-search-input" placeholder="Search students, teachers, groups..." aria-label="Global search">
+          </div>
+          <div class="topbar-date" id="topbarDate"></div>
+          <div class="notification-wrap">
+            <button class="icon-btn" id="notificationBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notification-dot" id="notificationDot"></span>
+            </button>
+            <div class="notification-panel" id="notificationPanel" role="menu" aria-label="Notifications">
+              <div class="notification-panel-header">
+                <span>Notifications</span>
+                <button class="btn-link" id="markNotificationsRead">Mark all read</button>
+              </div>
+              <ul class="notification-list" id="notificationList">
+                <!-- JS rendered -->
+              </ul>
+            </div>
+          </div>
+          <div class="topbar-profile">
+            <div class="avatar avatar-sm" id="topbarAvatar"><span id="topbarAvatarText">SA</span></div>
+            <div class="topbar-profile-meta">
+              <span class="topbar-profile-name" id="topbarUserName">User</span>
+              <span class="topbar-profile-role" id="topbarUserRole">Role</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+
+        <!-- ========== DASHBOARD PAGE ========== -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title" id="dashboardGreeting">Welcome back</h2>
+              <p class="section-subtitle" id="dashboardSubtitle">Here's what's happening in your workspace today.</p>
+            </div>
+            <div class="page-intro-actions">
+              <span class="pill pill-soft" id="dashboardRolePill">Role</span>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="dashboardStats">
+            <!-- JS rendered -->
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card card-span-2">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" id="dashboardMainTableTitle">Overview</h3>
+                  <p class="card-subtitle" id="dashboardMainTableSubtitle">Recent activity and key records.</p>
+                </div>
+                <div class="card-header-actions" id="dashboardMainTableActions"></div>
+              </div>
+              <div class="card-body card-body-flush">
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead id="dashboardMainTableHead"></thead>
+                    <tbody id="dashboardMainTableBody">
+                      <!-- JS rendered -->
+                    </tbody>
+                  </table>
+                </div>
+                <div class="empty-state hidden" id="dashboardMainTableEmpty">
+                  <p>No data to display.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent activity</h3>
+                  <p class="card-subtitle">Latest updates across the system.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="activity-list" id="dashboardActivityList">
+                  <!-- JS rendered -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid dashboard-grid-secondary">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" id="dashboardSecondaryTitle">Quick summary</h3>
+                  <p class="card-subtitle" id="dashboardSecondarySubtitle">A snapshot of important information.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="dashboardSecondaryContent" class="summary-list">
+                  <!-- JS rendered -->
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Today's schedule</h3>
+                  <p class="card-subtitle">Upcoming lessons and deadlines.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <ul class="schedule-list" id="dashboardScheduleList">
+                  <!-- JS rendered -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========== ADMINISTRATORS PAGE (Super Admin only) ========== -->
+        <section class="page" id="page-administrators">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Administrators</h2>
+              <p class="section-subtitle">Manage administrator accounts and access.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="btn btn-primary" id="addAdminBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add administrator</span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Administrator accounts</h3>
+                <p class="card-subtitle">Create, update, and manage administrator access.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                    <input type="text" class="input" id="adminSearchInput" placeholder="Search administrators..." aria-label="Search administrators">
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Administrator</th>
+                      <th>Username</th>
+                      <th>Phone</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminsTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="adminsEmpty">
+                <p>No administrators found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TEACHERS PAGE ========== -->
+        <section class="page" id="page-teachers">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Teachers</h2>
+              <p class="section-subtitle">Manage teacher profiles and group assignments.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="btn btn-primary" id="addTeacherBtn" data-permission="manage_teachers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add teacher</span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Teacher directory</h3>
+                <p class="card-subtitle">View and manage all teachers in the system.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                    <input type="text" class="input" id="teacherSearchInput" placeholder="Search teachers..." aria-label="Search teachers">
+                  </div>
+                  <select class="input filter-select" id="teacherSubjectFilter" aria-label="Filter by subject">
+                    <option value="">All subjects</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Teacher</th>
+                      <th>Subject</th>
+                      <th>Phone</th>
+                      <th>Assigned groups</th>
+                      <th>Status</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="teachersTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="teachersEmpty">
+                <p>No teachers found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== STUDENTS PAGE ========== -->
+        <section class="page" id="page-students">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Students</h2>
+              <p class="section-subtitle">Manage student profiles, enrollments, and group assignments.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="btn btn-primary" id="addStudentBtn" data-permission="manage_students">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add student</span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Student directory</h3>
+                <p class="card-subtitle">A complete list of students and their enrollment details.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                    <input type="text" class="input" id="studentSearchInput" placeholder="Search students..." aria-label="Search students">
+                  </div>
+                  <select class="input filter-select" id="studentGroupFilter" aria-label="Filter by group">
+                    <option value="">All groups</option>
+                  </select>
+                  <select class="input filter-select" id="studentStatusFilter" aria-label="Filter by status">
+                    <option value="">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Student ID</th>
+                      <th>Group</th>
+                      <th>Phone</th>
+                      <th>Enrolled</th>
+                      <th>Status</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentsTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="studentsEmpty">
+                <p>No students found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== GROUPS PAGE ========== -->
+        <section class="page" id="page-groups">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Groups</h2>
+              <p class="section-subtitle">Organize students and teachers into learning groups.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="btn btn-primary" id="addGroupBtn" data-permission="manage_groups">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Create group</span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">All groups</h3>
+                <p class="card-subtitle">Manage groups, assignments, and enrollment.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                    <input type="text" class="input" id="groupSearchInput" placeholder="Search groups..." aria-label="Search groups">
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th>Subject</th>
+                      <th>Teacher</th>
+                      <th>Students</th>
+                      <th>Schedule</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="groupsTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="groupsEmpty">
+                <p>No groups found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== MY GROUPS (Teacher) ========== -->
+        <section class="page" id="page-myGroups">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">My Groups</h2>
+              <p class="section-subtitle">View the groups and students assigned to you.</p>
+            </div>
+          </div>
+          <div id="myGroupsContainer" class="my-groups-container">
+            <!-- JS rendered -->
+          </div>
+        </section>
+
+        <!-- ========== HOMEWORK PAGE ========== -->
+        <section class="page" id="page-homework">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Homework</h2>
+              <p class="section-subtitle" id="homeworkSubtitle">Manage assignments, submissions, and feedback.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="btn btn-primary" id="addHomeworkBtn" data-permission="manage_homework">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Create homework</span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Assignments</h3>
+                <p class="card-subtitle">Track homework across groups and students.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                    <input type="text" class="input" id="homeworkSearchInput" placeholder="Search homework..." aria-label="Search homework">
+                  </div>
+                  <select class="input filter-select" id="homeworkGroupFilter" aria-label="Filter by group">
+                    <option value="">All groups</option>
+                  </select>
+                  <select class="input filter-select" id="homeworkStatusFilter" aria-label="Filter by status">
+                    <option value="">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="checked">Checked</option>
+                    <option value="overdue">Overdue</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead id="homeworkTableHead">
+                    <tr>
+                      <th>Assignment</th>
+                      <th>Group</th>
+                      <th>Due date</th>
+                      <th>Status</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="homeworkTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="homeworkEmpty">
+                <p>No homework assignments found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== ATTENDANCE PAGE ========== -->
+        <section class="page" id="page-attendance">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Attendance</h2>
+              <p class="section-subtitle" id="attendanceSubtitle">Track and manage student attendance records.</p>
+            </div>
+          </div>
+
+          <div id="attendanceTeacherPanel" class="hidden">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Record attendance</h3>
+                  <p class="card-subtitle">Select a group and date to mark attendance.</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="toolbar attendance-toolbar">
+                  <div class="toolbar-left">
+                    <div class="field inline-field">
+                      <label for="attendanceGroupSelect" class="sr-only">Group</label>
+                      <select class="input filter-select" id="attendanceGroupSelect">
+                        <option value="">Select group</option>
+                      </select>
+                    </div>
+                    <div class="field inline-field">
+                      <label for="attendanceDateInput" class="sr-only">Date</label>
+                      <input type="date" class="input" id="attendanceDateInput">
+                    </div>
+                    <button class="btn btn-secondary" id="loadAttendanceBtn">Load list</button>
+                  </div>
+                  <div class="toolbar-right">
+                    <button class="btn btn-primary" id="saveAttendanceBtn">Save attendance</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Student</th>
+                        <th>Student ID</th>
+                        <th class="col-attendance-status">Status</th>
+                        <th>Note</th>
+                      </tr>
+                    </thead>
+                    <tbody id="attendanceMarkTableBody">
+                      <tr class="table-empty-row"><td colspan="4">Select a group and date to load students.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="attendanceHistoryPanel" style="margin-top: 20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" id="attendanceHistoryTitle">Attendance history</h3>
+                  <p class="card-subtitle" id="attendanceHistorySubtitle">Review attendance records over time.</p>
+                </div>
+                <div class="card-header-actions">
+                  <select class="input filter-select" id="attendanceHistoryGroupFilter">
+                    <option value="">All groups</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="attendanceSummaryCards" class="attendance-summary-cards">
+                  <!-- JS rendered -->
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Student</th>
+                        <th>Group</th>
+                        <th>Status</th>
+                        <th>Note</th>
+                        <th class="col-attendance-actions">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="attendanceHistoryTableBody"></tbody>
+                  </table>
+                </div>
+                <div class="empty-state hidden" id="attendanceHistoryEmpty">
+                  <p>No attendance records found.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== RESULTS PAGE ========== -->
+        <section class="page" id="page-results">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">Academic Results</h2>
+              <p class="section-subtitle" id="resultsSubtitle">View and manage student grades and performance.</p>
+            </div>
+            <div class="page-intro-actions">
+              <button class="btn btn-primary" id="addResultBtn" data-permission="manage_results">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add result</span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Results</h3>
+                <p class="card-subtitle">Grades, feedback, and academic performance records.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+                    <input type="text" class="input" id="resultsSearchInput" placeholder="Search results..." aria-label="Search results">
+                  </div>
+                  <select class="input filter-select" id="resultsGroupFilter" aria-label="Filter by group">
+                    <option value="">All groups</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Group</th>
+                      <th>Subject</th>
+                      <th>Assessment</th>
+                      <th>Grade</th>
+                      <th>Date</th>
+                      <th>Teacher</th>
+                      <th class="col-actions">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resultsTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state hidden" id="resultsEmpty">
+                <p>No academic results found.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== PROFILE PAGE ========== -->
+        <section class="page" id="page-profile">
+          <div class="page-intro">
+            <div>
+              <h2 class="section-title">My Profile</h2>
+              <p class="section-subtitle">Your personal account information.</p>
+            </div>
+          </div>
+          <div class="profile-layout">
+            <div class="card profile-card">
+              <div class="avatar-xl avatar" id="profileAvatar"><span id="profileAvatarText">U</span></div>
+              <div class="profile-photo-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="profilePhotoBtn">Change photo</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="profilePhotoRemoveBtn" title="Remove photo">Remove</button>
+              </div>
+              <input type="file" id="profilePhotoInput" class="hidden" accept="image/png,image/jpeg,image/webp,image/gif">
+              <h3 class="profile-card-name" id="profileCardName">User Name</h3>
+              <p class="profile-card-role" id="profileCardRole">Role</p>
+              <span class="badge badge-green" id="profileCardStatus">Active</span>
+              <div class="profile-card-meta">
+                <div class="profile-meta-row">
+                  <span class="profile-meta-label">User ID</span>
+                  <span class="profile-meta-value" id="profileMetaId">-</span>
+                </div>
+                <div class="profile-meta-row">
+                  <span class="profile-meta-label">Username</span>
+                  <span class="profile-meta-value" id="profileMetaUsername">-</span>
+                </div>
+                <div class="profile-meta-row">
+                  <span class="profile-meta-label">Member since</span>
+                  <span class="profile-meta-value" id="profileMetaSince">-</span>
+                </div>
+              </div>
+            </div>
+            <div class="card profile-details">
+              <div class="profile-details-header">
+                <h3 class="card-title">Personal information</h3>
+                <p class="card-subtitle">Details associated with your account.</p>
+              </div>
+              <div class="profile-details-body">
+                <div class="detail-grid" id="profileDetailGrid">
+                  <!-- JS rendered -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">
+        <p>© 2026 EduManage. Educational Management System prototype.</p>
+        <p class="app-footer-note">Demo data is stored locally in your browser.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL ==================== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modalTitle">Modal</h3>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button class="icon-btn modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- JS rendered -->
+      </div>
+      <div class="modal-footer" id="modalFooter">
+        <!-- JS rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL ==================== -->
+  <div class="modal-overlay" id="confirmOverlay" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="confirmTitle">Confirm action</h3>
+          <p class="modal-subtitle" id="confirmSubtitle">Please confirm before continuing.</p>
+        </div>
+        <button class="icon-btn modal-close" id="confirmCloseBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="confirmMessage"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
